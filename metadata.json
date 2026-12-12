@@ -1,0 +1,6 @@
+{
+  "name": "Blossom Inn Lodge Portal",
+  "description": "Database-backed lodge management portal for Blossom Inn Lodge (Dhankawadi & Nahre) with one-time Admin signup approval, approval email notifications, staff/manager review dashboard, audit trail, and role-based financial reporting.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

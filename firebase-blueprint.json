@@ -1,0 +1,237 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user account and one-time Admin approval state for Blossom Inn Lodge.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "email": { "type": "string", "format": "email", "minLength": 3, "maxLength": 200 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "requestedRole": { "type": "string", "enum": ["staff", "manager"] },
+        "role": { "type": "string", "enum": ["admin", "manager", "staff"] },
+        "branch": { "type": "string", "enum": ["Dhankawadi", "Nahre", "all"] },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "rejectionReason": { "type": "string", "maxLength": 300 },
+        "approvedBy": { "type": "string", "maxLength": 200 },
+        "approvedAt": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid",
+        "email",
+        "displayName",
+        "requestedRole",
+        "role",
+        "branch",
+        "status",
+        "rejectionReason",
+        "approvedBy",
+        "approvedAt",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CustomerBooking": {
+      "title": "CustomerBooking",
+      "description": "Guest check-in record, split payment breakdown, attribution, and Admin review state.",
+      "type": "object",
+      "properties": {
+        "receipt_no": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "branch": { "type": "string", "enum": ["Dhankawadi", "Nahre"] },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "mobile": { "type": "string", "pattern": "^[0-9]{10}$" },
+        "aadhaar_last4": { "type": "string", "pattern": "^[0-9]{4}$" },
+        "address": { "type": "string", "minLength": 1, "maxLength": 250 },
+        "room": { "type": "string", "minLength": 1, "maxLength": 20 },
+        "stay_type": { "type": "string", "enum": ["full_day", "3hr"] },
+        "check_in": { "type": "string", "minLength": 10, "maxLength": 30 },
+        "check_out": { "type": "string", "minLength": 10, "maxLength": 30 },
+        "guests": { "type": "integer" },
+        "oyo": { "type": "number" },
+        "upi": { "type": "number" },
+        "cash": { "type": "number" },
+        "other": { "type": "number" },
+        "other_note": { "type": "string", "maxLength": 160 },
+        "total": { "type": "number" },
+        "checked_out": { "type": "boolean" },
+        "addedByUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "addedByName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "addedByRole": { "type": "string", "enum": ["admin", "manager", "staff"] },
+        "updatedByUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "updatedByName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "updatedByRole": { "type": "string", "enum": ["admin", "manager", "staff"] },
+        "reviewStatus": { "type": "string", "enum": ["pending_review", "reviewed"] },
+        "reviewedBy": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "receipt_no",
+        "branch",
+        "name",
+        "mobile",
+        "aadhaar_last4",
+        "address",
+        "room",
+        "stay_type",
+        "check_in",
+        "check_out",
+        "guests",
+        "oyo",
+        "upi",
+        "cash",
+        "other",
+        "other_note",
+        "total",
+        "checked_out",
+        "addedByUid",
+        "addedByName",
+        "addedByRole",
+        "updatedByUid",
+        "updatedByName",
+        "updatedByRole",
+        "reviewStatus",
+        "reviewedBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "DailyExpense": {
+      "title": "DailyExpense",
+      "description": "Branch operating expense record with staff/manager attribution and review status.",
+      "type": "object",
+      "properties": {
+        "date": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "branch": { "type": "string", "enum": ["Dhankawadi", "Nahre"] },
+        "category": {
+          "type": "string",
+          "enum": ["Cleaning", "Laundry", "Water", "Electricity", "Maintenance", "Staff Tea/Snacks", "Other"]
+        },
+        "description": { "type": "string", "maxLength": 250 },
+        "mode": { "type": "string", "enum": ["Cash", "UPI", "Other"] },
+        "amount": { "type": "number" },
+        "addedByUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "addedByName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "addedByRole": { "type": "string", "enum": ["admin", "manager", "staff"] },
+        "reviewStatus": { "type": "string", "enum": ["pending_review", "reviewed"] },
+        "reviewedBy": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "date",
+        "branch",
+        "category",
+        "description",
+        "mode",
+        "amount",
+        "addedByUid",
+        "addedByName",
+        "addedByRole",
+        "reviewStatus",
+        "reviewedBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ActivityLog": {
+      "title": "ActivityLog",
+      "description": "Immutable audit trail recording all additions, updates, checkouts, deletions, and approval changes.",
+      "type": "object",
+      "properties": {
+        "action": {
+          "type": "string",
+          "enum": [
+            "CREATE",
+            "UPDATE",
+            "DELETE",
+            "CHECKOUT",
+            "SIGNUP_REQUEST",
+            "USER_APPROVED",
+            "USER_REJECTED",
+            "ROLE_UPDATED",
+            "REVIEWED"
+          ]
+        },
+        "entityType": { "type": "string", "enum": ["customer", "expense", "user"] },
+        "entityId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "branch": { "type": "string", "enum": ["Dhankawadi", "Nahre", "all"] },
+        "actorUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "actorName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "actorRole": { "type": "string", "enum": ["admin", "manager", "staff", "pending"] },
+        "summary": { "type": "string", "minLength": 1, "maxLength": 350 },
+        "changes": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "action",
+        "entityType",
+        "entityId",
+        "branch",
+        "actorUid",
+        "actorName",
+        "actorRole",
+        "summary",
+        "changes",
+        "createdAt"
+      ]
+    },
+    "EmailNotification": {
+      "title": "EmailNotification",
+      "description": "Immutable audit log of approval status email dispatches.",
+      "type": "object",
+      "properties": {
+        "toEmail": { "type": "string", "format": "email", "minLength": 3, "maxLength": 200 },
+        "recipientName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "eventType": {
+          "type": "string",
+          "enum": ["SIGNUP_REQUEST", "APPROVED", "REJECTED", "ROLE_UPDATED"]
+        },
+        "subject": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "status": {
+          "type": "string",
+          "enum": ["sent", "logged_smtp_not_configured", "failed"]
+        },
+        "detail": { "type": "string", "maxLength": 350 },
+        "triggeredByUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "triggeredByName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "toEmail",
+        "recipientName",
+        "eventType",
+        "subject",
+        "status",
+        "detail",
+        "triggeredByUid",
+        "triggeredByName",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{uid}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Authenticated users and their one-time Admin approval status, role, and branch assignment."
+    },
+    "/customers/{customerId}": {
+      "schema": { "$ref": "#/entities/CustomerBooking" },
+      "description": "Lodge guest check-in records across Dhankawadi and Nahre branches."
+    },
+    "/expenses/{expenseId}": {
+      "schema": { "$ref": "#/entities/DailyExpense" },
+      "description": "Daily operational expenses across branches."
+    },
+    "/activityLogs/{logId}": {
+      "schema": { "$ref": "#/entities/ActivityLog" },
+      "description": "Immutable change tracking and audit log of all staff, manager, and admin operations."
+    },
+    "/emailNotifications/{notifId}": {
+      "schema": { "$ref": "#/entities/EmailNotification" },
+      "description": "Immutable log of approval status email notifications."
+    }
+  }
+}
